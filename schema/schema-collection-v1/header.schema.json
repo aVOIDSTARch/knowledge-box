@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "header.schema.json",
+  "type": "object",
+  "required": ["uuid", "type", "level", "text"],
+  "properties": {
+    "uuid": {
+      "type": "string",
+      "description": "Header identifier"
+    },
+    "type": {
+      "const": "header"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Hierarchy depth indicator"
+    },
+    "text": {
+      "type": "string",
+      "description": "Displayed header text"
+    },
+    "description": {
+      "type": "string",
+      "description": "Meta explanation of header purpose"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Non-content annotations",
+       "items": { "$ref": "metadata-item.schema.json" }
+    },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

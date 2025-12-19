@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "container.schema.json",
+  "type": "object",
+  "required": ["uuid", "order"],
+  "properties": {
+    "uuid": {
+      "type": "string",
+      "description": "Unique container identifier"
+    },
+
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Explicit ordering among siblings"
+    },
+
+    "role": {
+      "type": "string",
+      "description": "Optional semantic role hint (non-binding)"
+    },
+
+    "title": {
+      "type": "string",
+      "description": "Optional human-readable label"
+    },
+
+    "description": {
+      "type": "string",
+      "description": "Meta explanation of container purpose"
+    },
+
+    "containers": {
+      "type": "array",
+      "description": "Optional nested containers",
+      "items": { "$ref": "container.schema.json" }
+    },
+
+    "sections": {
+      "type": "array",
+      "description": "Content groupings within this container",
+      "items": { "$ref": "section.schema.json" }
+    },
+
+    "metadata": {
+      "type": "array",
+      "description": "Non-content annotations",
+       "items": { "$ref": "metadata-item.schema.json" }
+    },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

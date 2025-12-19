@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.schema.json",
+  "type": "object",
+  "required": ["uuid", "content_type"],
+  "properties": {
+    "uuid": {
+      "type": "string",
+      "description": "Content node identifier"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": ["text", "latex", "media"],
+      "description": "Payload classification"
+    },
+    "text": {
+      "$ref": "text-item..schema.json"
+    },
+    "latex": {
+      "$ref": "latex-item..schema.json"
+    },
+    "media": {
+      "$ref": "media-item.schema.json"
+    },
+    "description": {
+      "type": "string",
+      "description": "Meta explanation of content purpose"
+    },
+    "metadata": {
+      "type": "array",
+      "description": "Non-content annotations",
+       "items": { "$ref": "metadata-item.schema.json" }
+    },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "content_type": { "const": "text"} } },
+      "then": { "required": ["text"] }
+    },
+    {
+      "if": { "properties": { "content_type": { "const": "media" } } },
+      "then": { "required": ["media"] }
+    },
+    {
+      "if": { "properties": { "content_type": { "const": "latex" } } },
+      "then": { "required": ["latex"] }
+    }
+  ]
+  },
+  "additionalProperties": false
+  
+}

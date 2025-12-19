@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "media.schema.json",
+  "type": "object",
+  "required": ["media_type", "uri"],
+  "properties": {
+    "media_type": {
+      "type": "string",
+      "enum": ["image", "audio", "video", "document", "embed"],
+      "description": "General media classification"
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "Location of the media resource"
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "MIME type of the media"
+    },
+    "alt_text": {
+      "type": "string",
+      "description": "Accessibility description"
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Spatial dimensions when applicable",
+      "properties": {
+        "width": { "type": "integer" },
+        "height": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Temporal length for time-based media"
+    },
+    "description": {
+      "type": "string",
+      "description": "Meta explanation of media usage"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Non-content annotations",
+       "items": { "$ref": "metadata-item.schema.json" },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

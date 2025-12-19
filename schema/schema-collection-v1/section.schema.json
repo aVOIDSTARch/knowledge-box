@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "section.schema.json",
+  "type": "object",
+  "required": ["uuid", "items"],
+  "properties": {
+    "uuid": {
+      "type": "string",
+      "description": "Section identifier"
+    },
+    "description": {
+      "type": "string",
+      "description": "Meta explanation of section intent"
+    },
+    "items": {
+      "type": "array",
+      "description": "Linear stream of headers and content",
+      "items": {
+        "anyOf": [
+          { "$ref": "header.schema.json" },
+          { "$ref": "content.schema.json" }
+        ]
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Non-content annotations",
+       "items": { "$ref": "metadata-item.schema.json" },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
