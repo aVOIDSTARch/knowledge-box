@@ -16,17 +16,16 @@
       "type": "array",
       "description": "Linear stream of headers and content",
       "items": {
-        "anyOf": [
+        "oneOf": [
           { "$ref": "header.schema.json" },
-          { "$ref": "content.schema.json" }
+          { "$ref": "content-item.schema.json" }
         ]
       }
     },
     "metadata": {
-      "type": "object",
+      "type": "array",
       "description": "Non-content annotations",
-       "items": { "$ref": "metadata-item.schema.json" },
-      "additionalProperties": true
+      "items": { "$ref": "metadata-item.schema.json" }
     }
   },
   "additionalProperties": false

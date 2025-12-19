@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metadata-item.schema.json",
+  "type": "object",
+  "required": ["key"],
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Metadata field identifier"
+    },
+    "value": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "array", "items": { "type": "string" } },
+        { "type": "object" }
+      ],
+      "description": "Metadata value (string, number, boolean, array of strings, or object)"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["tag", "author", "source", "category", "reference", "annotation", "custom"],
+      "description": "Classification of the metadata entry"
+    },
+    "description": {
+      "type": "string",
+      "description": "Explanation of the metadata purpose"
+    }
+  },
+  "additionalProperties": false
+}

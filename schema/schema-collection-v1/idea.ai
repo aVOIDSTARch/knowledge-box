@@ -1,0 +1,28 @@
+// This file will instruct the model and allow it to return and kow what to do
+
+1. We are building a knowledge mapping schema design
+    a. It should break out into separate schema everywhere possible that a logic unit can be derived
+    b. The basic map right now (12-19-25) is as follows
+
+    knowledge-box
+    -container
+        -container
+        -section
+            -header
+            -content
+                -media-item
+                -latex-item
+                -text-item
+
+    support schema
+        -UUID
+        -metadata-item
+        -date-time
+    c. The goal is to enforce structure logic but not strict rules that make it limited in use
+    d. I want to make it as abstract as possible but still at a level as be comprehensible to a knowledgeable observer
+
+2. Things to plan or implement
+    a. We need to decide on 5 semi-finalists for programming languages to implement at first. This will be reduced to three most likely. JavaScript is require and will be first to be worked on.
+    b. I want you to deeply study the schemas so far and come up with 20 suggestions for improvements, changes, philosophical paradigms, structure  concepts etc. That I should consider with two paragraph at most explanation of what you are thinking and why i should think about it. Save this to brainstorm.txt in the ai-docs folder.
+    c. We will need a method for deriving unique moderate length UUIDs
+    d.

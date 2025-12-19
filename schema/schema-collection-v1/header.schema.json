@@ -26,11 +26,9 @@
       "description": "Meta explanation of header purpose"
     },
     "metadata": {
-      "type": "object",
+      "type": "array",
       "description": "Non-content annotations",
-       "items": { "$ref": "metadata-item.schema.json" }
-    },
-      "additionalProperties": true
+      "items": { "$ref": "metadata-item.schema.json" }
     }
   },
   "additionalProperties": false

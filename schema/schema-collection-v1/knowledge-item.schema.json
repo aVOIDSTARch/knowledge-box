@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "library-item.schema.json",
+  "$id": "knowledge-item.schema.json",
   "type": "object",
   "required": ["uuid", "item_type", "title", "containers"],
   "properties": {
@@ -10,8 +10,8 @@
     },
     "dates": {
       "type": "array",
-      "description": "Collection of relevant date for knowledge item",
-      "items": { "$ref": "#/$defs/date-time" }
+      "description": "Collection of relevant dates for knowledge item",
+      "items": { "$ref": "date-time.schema.json" }
     },
     "item_type": {
       "type": "string",
@@ -45,25 +45,13 @@
     "containers": {
       "type": "array",
       "description": "Ordered top-level structural containers",
-      "items": { "$ref": "#/$defs/container" }
+      "items": { "$ref": "container.schema.json" }
     },
     "metadata": {
       "type": "array",
       "description": "Free-form non-content metadata",
-      "items": { "$ref": "#/$defs/metadata-item" },
-      "additionalProperties": true
+      "items": { "$ref": "metadata-item.schema.json" }
     }
   },
-  "additionalProperties": false,
-  "$defs": {
-    "container": {
-      "$ref": "container.schema.json"
-    },
-    "date-time": {
-       "$ref": "date-time.schema.json"
-    },
-    "metadata-item": {
-       "$ref": "metadata-item.schema.json"
-    }
-  }
+  "additionalProperties": false
 }

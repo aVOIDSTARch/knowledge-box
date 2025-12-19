@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "content.schema.json",
+  "$id": "content-item.schema.json",
   "type": "object",
   "required": ["uuid", "content_type"],
   "properties": {
@@ -14,10 +14,10 @@
       "description": "Payload classification"
     },
     "text": {
-      "$ref": "text-item..schema.json"
+      "$ref": "text-item.schema.json"
     },
     "latex": {
-      "$ref": "latex-item..schema.json"
+      "$ref": "latex-item.schema.json"
     },
     "media": {
       "$ref": "media-item.schema.json"
@@ -29,26 +29,31 @@
     "metadata": {
       "type": "array",
       "description": "Non-content annotations",
-       "items": { "$ref": "metadata-item.schema.json" }
-    },
-      "additionalProperties": true
+      "items": { "$ref": "metadata-item.schema.json" }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "content_type": { "const": "text"} } },
+      "if": {
+        "properties": { "content_type": { "const": "text" } },
+        "required": ["content_type"]
+      },
       "then": { "required": ["text"] }
     },
     {
-      "if": { "properties": { "content_type": { "const": "media" } } },
+      "if": {
+        "properties": { "content_type": { "const": "media" } },
+        "required": ["content_type"]
+      },
       "then": { "required": ["media"] }
     },
     {
-      "if": { "properties": { "content_type": { "const": "latex" } } },
+      "if": {
+        "properties": { "content_type": { "const": "latex" } },
+        "required": ["content_type"]
+      },
       "then": { "required": ["latex"] }
     }
-  ]
-  },
+  ],
   "additionalProperties": false
-  
 }

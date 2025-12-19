@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "latex-item.schema.json",
+  "type": "object",
+  "required": ["content"],
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "The LaTeX source content"
+    },
+    "display_mode": {
+      "type": "string",
+      "enum": ["inline", "block", "equation"],
+      "default": "inline",
+      "description": "How the LaTeX should be rendered"
+    },
+    "rendered": {
+      "type": "string",
+      "description": "Pre-rendered output (e.g., MathML, SVG, or HTML)"
+    },
+    "render_format": {
+      "type": "string",
+      "enum": ["mathml", "svg", "html", "image"],
+      "description": "Format of the pre-rendered output"
+    },
+    "packages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "LaTeX packages required for rendering"
+    }
+  },
+  "additionalProperties": false
+}

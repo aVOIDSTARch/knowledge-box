@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "text-item.schema.json",
+  "type": "object",
+  "required": ["content"],
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "The text content"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["plain", "markdown", "html", "rich-text"],
+      "default": "plain",
+      "description": "Text formatting type"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language code (BCP 47) for the text content"
+    },
+    "encoding": {
+      "type": "string",
+      "default": "utf-8",
+      "description": "Character encoding of the text"
+    }
+  },
+  "additionalProperties": false
+}

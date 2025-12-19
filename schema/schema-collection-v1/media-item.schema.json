@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "media.schema.json",
+  "$id": "media-item.schema.json",
   "type": "object",
   "required": ["media_type", "uri"],
   "properties": {
@@ -40,10 +40,9 @@
       "description": "Meta explanation of media usage"
     },
     "metadata": {
-      "type": "object",
+      "type": "array",
       "description": "Non-content annotations",
-       "items": { "$ref": "metadata-item.schema.json" },
-      "additionalProperties": true
+      "items": { "$ref": "metadata-item.schema.json" }
     }
   },
   "additionalProperties": false
