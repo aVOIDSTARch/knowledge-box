@@ -20,9 +20,11 @@
         -date-time
     c. The goal is to enforce structure logic but not strict rules that make it limited in use
     d. I want to make it as abstract as possible but still at a level as be comprehensible to a knowledgeable observer
+    d. We will need a library specifically to build the objects from user input.
 
 2. Things to plan or implement
     a. We need to decide on 5 semi-finalists for programming languages to implement at first. This will be reduced to three most likely. JavaScript is require and will be first to be worked on.
     b. I want you to deeply study the schemas so far and come up with 20 suggestions for improvements, changes, philosophical paradigms, structure  concepts etc. That I should consider with two paragraph at most explanation of what you are thinking and why i should think about it. Save this to brainstorm.txt in the ai-docs folder.
     c. We will need a method for deriving unique moderate length UUIDs
-    d.
+    d. We need an idea as to how to store the created knowledge-box data - one big json or a nested folder structure
+    7. I was wondering if there is a meta schema that can contain a map of all the separate files and there purposes. 
