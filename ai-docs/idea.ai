@@ -4,20 +4,31 @@
     a. It should break out into separate schema everywhere possible that a logic unit can be derived
     b. The basic map right now (12-19-25) is as follows
 
-    knowledge-box
-    -container
-        -container
-        -section
-            -header
-            -content
+    Key: schema name (number of instances at this level unlimited=0)
+    {
+    knowledge-box(1)
+    -container(0)
+        -container(0)
+        -section(0)
+            -header(0)
+            -content-container(0)
+                [content-item](1 of the following)
                 -media-item
                 -latex-item
                 -text-item
+                -object-item
+    }
 
+    {
     support schema
         -UUID
         -metadata-item
         -date-time
+        -latex-item
+        -text-item
+        -object-item
+    }
+
     c. The goal is to enforce structure logic but not strict rules that make it limited in use
     d. I want to make it as abstract as possible but still at a level as be comprehensible to a knowledgeable observer
     d. We will need a library specifically to build the objects from user input.
@@ -26,5 +37,5 @@
     a. We need to decide on 5 semi-finalists for programming languages to implement at first. This will be reduced to three most likely. JavaScript is require and will be first to be worked on.
     b. I want you to deeply study the schemas so far and come up with 20 suggestions for improvements, changes, philosophical paradigms, structure  concepts etc. That I should consider with two paragraph at most explanation of what you are thinking and why i should think about it. Save this to brainstorm.txt in the ai-docs folder.
     c. We will need a method for deriving unique moderate length UUIDs
-    d. We need an idea as to how to store the created knowledge-box data - one big json or a nested folder structure
-    7. I was wondering if there is a meta schema that can contain a map of all the separate files and there purposes. 
+    d. We need an idea as to how to store the created knowledge-box data - one big json or a nested folder structure or another structure entirely
+    7. I was wondering if there is a meta schema that can contain a map of all the separate files and there purposes.

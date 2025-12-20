@@ -18,7 +18,7 @@
       "items": {
         "oneOf": [
           { "$ref": "header.schema.json" },
-          { "$ref": "content-item.schema.json" }
+          { "$ref": "content-container.schema.json" }
         ]
       }
     },

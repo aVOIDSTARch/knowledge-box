@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "content-item.schema.json",
+  "$id": "content-container.schema.json",
   "type": "object",
   "required": ["uuid", "content_type"],
   "properties": {
@@ -10,7 +10,7 @@
     },
     "content_type": {
       "type": "string",
-      "enum": ["text", "latex", "media"],
+      "enum": ["text", "latex", "media", "object"],
       "description": "Payload classification"
     },
     "text": {
@@ -21,6 +21,9 @@
     },
     "media": {
       "$ref": "media-item.schema.json"
+    },
+    "object": {
+      "$ref": "object-item.schema.json"
     },
     "description": {
       "type": "string",
@@ -53,6 +56,13 @@
         "required": ["content_type"]
       },
       "then": { "required": ["latex"] }
+    },
+    {
+      "if": {
+        "properties": { "content_type": { "const": "object" } },
+        "required": ["content_type"]
+      },
+      "then": { "required": ["object"] }
     }
   ],
   "additionalProperties": false

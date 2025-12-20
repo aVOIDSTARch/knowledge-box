@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "object-item.schema.json",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "description": "The structured object data"
+    },
+    "schema_ref": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Optional reference to a JSON Schema that defines the object structure"
+    },
+    "object_type": {
+      "type": "string",
+      "description": "Semantic type identifier for the object (e.g., 'person', 'event', 'location')"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["json", "json-ld", "yaml"],
+      "default": "json",
+      "description": "Serialization format of the data"
+    },
+    "context": {
+      "type": "object",
+      "description": "JSON-LD context or additional schema context"
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether unknown properties should cause validation failure"
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last validation"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
