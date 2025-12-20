@@ -39,3 +39,5 @@
     c. We will need a method for deriving unique moderate length UUIDs
     d. We need an idea as to how to store the created knowledge-box data - one big json or a nested folder structure or another structure entirely
     7. I was wondering if there is a meta schema that can contain a map of all the separate files and there purposes.
+    8. This project will use github repo https://github.com/aVOIDSTARch/JaySON.git for JSON management
+    9 This project will have a command line interface, a website interface, and an iPhone app.
